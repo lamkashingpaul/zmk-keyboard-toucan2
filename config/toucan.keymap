@@ -109,7 +109,7 @@
         */
 
         base {
-            display-name = "GALIUM";
+            display-name = "GAL";
             bindings = <
             &trans &kp B        &kp L         &kp D         &kp C        &kp V        &kp J &kp Y        &kp O        &kp U         &kp SEMI       &trans
             &trans &hml LGUI N  &hml LCTRL R  &hml LSHFT T  &hml LALT S  &kp G        &kp P &hmr LALT H  &hmr LSHFT A  &hmr LCTRL E  &hmr LGUI I    &trans
@@ -129,7 +129,7 @@
         };
 
         sym {
-            display-name = "SYMBOL";
+            display-name = "SYM";
             bindings = <
             &trans &kp TILDE &kp SQT  &kp DQT  &kp CARET &kp UNDER     &kp HASH &kp AT    &kp MINUS &kp FSLH  &kp PRCNT &trans
             &trans &kp LT    &kp LPAR &kp LBRC &kp LBKT  &kp DLLR      &trans   &kp EQUAL &kp EXCL  &kp AMPS  &kp PIPE  &trans
@@ -139,7 +139,7 @@
         };
 
         num {
-            display-name = "NUMBER";
+            display-name = "NUM";
             bindings = <
             &trans &kp N1         &kp N2       &kp N3       &kp N4       &kp N5          &kp N6 &kp N7 &kp N8 &kp N9 &kp N0 &trans
             &trans &bt BT_SEL 0   &bt BT_SEL 1 &bt BT_SEL 2 &bt BT_SEL 3 &bt BT_SEL 4    &trans &kp N4 &kp N5 &kp N6 &trans &trans
