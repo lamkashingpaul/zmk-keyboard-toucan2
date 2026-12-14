@@ -31,6 +31,9 @@ rejected.
 
 - `config/toucan_{left,right}.conf` are symlinks to `boards/shields/toucan/toucan_*.conf`, so edit the shield
   files. Host-facing options (NKRO, passkey) only matter on the left (central) half.
+- Power saving is the idle deep sleep (`ZMK_SLEEP`, 60 min, any key wakes, skipped on USB power). The owner
+  chose it over soft-off. Soft-off here would also need a `zmk,soft-off-wakeup-sources` node, or each half
+  could only be woken by its reset button.
 - Leave `ZMK_KSCAN_EVENT_QUEUE_SIZE` and the split position queue sizes at their defaults. ZMK timestamps key
   events when they leave the queue, so a deeper queue skews hold-tap timing into accidental home-row mods
   (measured on the Eyelash; see its CHANGELOG).

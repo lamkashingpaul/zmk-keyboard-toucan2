@@ -27,7 +27,8 @@ builds rather than releases.
 ### Not carried over
 
 - QWERTY, GAMING and G NUM: a QWERTY base would have to sit on a scroll layer.
-- The soft-off combo: Toucan has a physical power switch.
+- The soft-off combo: the existing 60-minute idle deep sleep already powers the keyboard down when
+  left alone, and wakes on any key.
 - The Eyelash centre-key mouse controls: the trackpad replaces them.
 
 ## 2026-12-14: Port to ZMK 0.4 pre-release (Zephyr 4.1)
