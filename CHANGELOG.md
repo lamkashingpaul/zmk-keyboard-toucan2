@@ -3,6 +3,15 @@
 Notable changes to this fork. Entries are dated rather than versioned, since the repo ships firmware
 builds rather than releases.
 
+## 2026-12-15: Screen VCOM inversion
+
+### Added
+
+- The Sharp memory-LCD status screen now has its VCOM polarity flipped every 33 ms (serial VCOM
+  inversion). Without it the panel holds one polarity indefinitely, which builds up charge and can slowly
+  cause image burn-in. This costs a small, regular SPI write on the left half only, and nothing in deep
+  sleep. The flip runs at thread priority 11, below the Bluetooth threads that carry keystrokes.
+
 ## 2026-12-15: QWERTY layer
 
 ### Added

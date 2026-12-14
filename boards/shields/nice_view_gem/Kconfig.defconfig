@@ -1,5 +1,10 @@
 if SHIELD_NICE_VIEW_GEM
 
+# The driver default (3) would preempt the Bluetooth threads (5-8) that carry keystrokes to the host and
+# between halves; keep the VCOM toggle below them.
+config LS0XX_VCOM_THREAD_PRIO
+    default 11
+
 config TOUCAN_STATUS_SCREEN
     int "Status screen style (0 to 2)"
     default 2

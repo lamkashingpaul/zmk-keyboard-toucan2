@@ -46,6 +46,9 @@ rejected.
 - A Toucan-specific status screen: one 144x168 canvas, ported to LVGL 9 (an L8 canvas buffer, I1 images,
   and layer-based `canvas_draw_*` helpers in `widgets/util.c`). Upstream M165437/nice-view-gem targets the
   160x68 nice!view and cannot replace it.
+- VCOM inversion (`serial-vcom-inversion`, 33 ms) protects the panel from burn-in. Its thread priority is
+  set to 11 in `Kconfig.defconfig`: the driver default (3) would preempt the Bluetooth threads (5–8) that
+  deliver keystrokes.
 - When the vendor ports to ZMK 0.4 themselves, expect merge conflicts here, and keep this port unless theirs
   covers the same screens.
 
