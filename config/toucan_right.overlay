@@ -1,4 +1,6 @@
 &tps43_trackpad {
     /delete-property/ invert-scroll-y;
     invert-scroll-x;
+    tap-drag;
+    tap-drag-timeout-ms = <300>;
 };

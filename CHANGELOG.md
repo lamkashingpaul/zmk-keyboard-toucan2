@@ -3,6 +3,21 @@
 Notable changes to this fork. Entries are dated rather than versioned, since the repo ships firmware
 builds rather than releases.
 
+## 2026-12-15: Trackpad double-tap-and-drag
+
+### Added
+
+- Tap, then touch again within 300 ms and move: the left button stays held for the drag, as on a Windows
+  touchpad, so text can be selected without the long press. A single tap's click presses at once, and
+  its release waits out the 300 ms. A second tap without moving is a double-click. Press-and-hold drag
+  still works.
+
+### Changed
+
+- The trackpad driver now comes from the owner's copy, `lamkashingpaul/zmk_driver_azoteq`, pinned to a
+  commit on its `toucan` branch: the vendor's driver plus the tap-drag commits by Giuseppe Tondini
+  (alpha-investments/zmk_driver_azoteq).
+
 ## 2026-12-15: Trackpad for Windows, natural scrolling
 
 ### Changed

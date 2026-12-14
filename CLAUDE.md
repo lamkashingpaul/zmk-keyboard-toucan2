@@ -26,6 +26,10 @@ rejected.
   Windows set. Driver properties go in `config/toucan_right.overlay`, which ZMK applies after the shield
   overlay, because the `&tps43_trackpad` node exists only on the right half and so can't be referenced
   from the shared keymap.
+- The trackpad driver is the owner's copy, `lamkashingpaul/zmk_driver_azoteq`, branch `toucan`: the vendor's
+  `main` plus cherry-picked tap-drag commits. `config/west.yml` pins it by commit. To take vendor driver
+  updates, rebase `toucan` onto beekeeb's `main`, push it, and move the pin. Don't pin a branch name, so
+  that only reviewed commits get built.
 - Home-row mods (`hml`/`hmr`) resolve as a hold only when the opposite hand or a thumb is pressed
   (`hold-trigger-key-positions` with `hold-trigger-on-release`), so same-hand rolls stay letters. Keep
   the `KEYS_*` position macros in step with the layout whenever positions change.
