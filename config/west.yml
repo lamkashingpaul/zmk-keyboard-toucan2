@@ -12,10 +12,11 @@ manifest:
     - name: zmk
       remote: zmkfirmware
       import: app/west.yml
-      revision: v0.3
+      # v0.4 is not tagged yet: this is the main commit carrying the Zephyr 4.1 release candidate.
+      revision: 603bc3c75759ae59ead26d7e772f91157833a2e8
     - name: zmk-rgbled-widget
       remote: caksoylar
-      revision: v0.3
+      revision: e6b467792a1dabef8cfa5c9fd26bfefc9c16662b
     - name: zmk_driver_azoteq
       remote: beekeeb
       revision: main

@@ -156,3 +156,8 @@
         };
     };
 };
+
+// Column GPIOs use P0.09/P0.10, which power up as NFC pads unless the UICR says otherwise.
+&uicr {
+    nfct-pins-as-gpios;
+};
