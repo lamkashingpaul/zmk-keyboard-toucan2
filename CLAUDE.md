@@ -16,10 +16,11 @@ rejected.
 ## Keymap: `config/toucan.keymap`
 
 - This file is what ships. `boards/shields/toucan/toucan.keymap` is the vendor's default and is unused.
-- **Layer indices are load-bearing.** The trackpad's input processors in `toucan.dtsi` turn on layer 4 while
-  the pad is touched, and scroll while layer 1 or 2 is active. So MOU stays at 4 and NAV/SYM at 1/2. A new
-  layer goes at index 5 or above, and a base-style layer such as QWERTY has no valid slot until those
-  processors change.
+- **The trackpad's layer hooks are set in the keymap.** `toucan.dtsi` hardcodes them as indices (touch →
+  layer 4, scroll on layers 1–2), and the keymap overrides `&is_touching_processor` and the
+  `&trackpad_listener` scroller with the `MOUSE`, `NAV` and `SYM` defines. Change layer order through the
+  defines and the overrides follow. Keep MOU as the highest layer so touch-clicks win over every other layer,
+  and keep QWERTY below SYM/NUM/NAV so those still override it.
 - Home-row mods (`hml`/`hmr`) resolve as a hold only when the opposite hand or a thumb is pressed
   (`hold-trigger-key-positions` with `hold-trigger-on-release`), so same-hand rolls stay letters. Keep
   the `KEYS_*` position macros in step with the layout whenever positions change.

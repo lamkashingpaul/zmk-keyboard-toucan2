@@ -4,19 +4,30 @@
 #include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/zmk/pointing.h>
 
-// The trackpad's input processors in toucan.dtsi activate layer 4 while touched and
-// scroll while layer 1 or 2 is active, so MOUSE must stay 4 and NAV/SYM must stay 1/2.
-#define BASE  0
-#define NAV   1
-#define SYM   2
-#define NUM   3
-#define MOUSE 4
-#define FN    5
+#define BASE   0
+#define QWERTY 1
+#define SYM    2
+#define NUM    3
+#define NAV    4
+#define FN     5
+#define MOUSE  6
 
 #define KEYS_LEFT_FINGERS 0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29
 #define KEYS_RIGHT_FINGERS 6 7 8 9 10 11 18 19 20 21 22 23 30 31 32 33 34 35
 #define KEYS_LEFT_THUMB 36 37 38
 #define KEYS_RIGHT_THUMB 39 40 41
+
+// toucan.dtsi hardcodes the trackpad's touch layer and scroll layers as indices; point them at
+// this keymap's layers instead.
+&is_touching_processor {
+    bindings = <&mo MOUSE>;
+};
+
+&trackpad_listener {
+    scroller {
+        layers = <NAV SYM>;
+    };
+};
 
 / {
     behaviors {
@@ -114,17 +125,17 @@
             &trans &kp B        &kp L         &kp D         &kp C        &kp V        &kp J &kp Y        &kp O        &kp U         &kp SEMI       &trans
             &trans &hml LGUI N  &hml LCTRL R  &hml LSHFT T  &hml LALT S  &kp G        &kp P &hmr LALT H  &hmr LSHFT A  &hmr LCTRL E  &hmr LGUI I    &trans
             &trans &hml RALT X  &kp Q         &kp M         &kp W        &kp Z        &kp K &kp F        &kp COMMA     &kp DOT       &hmr RALT FSLH &trans
-                                              &to BASE      &lt NUM TAB  &lt NAV SPACE      &lt NAV SPACE &lt SYM ENTER &none
+                                              &to BASE      &lt NUM TAB  &lt NAV SPACE      &lt NAV SPACE &lt SYM ENTER &to QWERTY
             >;
         };
 
-        nav {
-            display-name = "NAV";
+        qwerty {
+            display-name = "QWE";
             bindings = <
-            &trans &trans &trans &trans &trans &trans       &trans &kp HOME  &kp UP   &kp END   &kp PSCRN       &trans
-            &trans &trans &trans &trans &trans &trans       &trans &kp LEFT  &kp DOWN &kp RIGHT &kp SLCK        &trans
-            &trans &trans &trans &trans &trans &tog NAV     &trans &kp PG_UP &kp INS  &kp PG_DN &kp PAUSE_BREAK &trans
-                                 &trans &trans &trans       &trans &trans    &trans
+            &trans &kp Q       &kp W        &kp E        &kp R       &kp T &kp Y &kp U       &kp I        &kp O        &kp P          &trans
+            &trans &hml LGUI A &hml LCTRL S &hml LSHFT D &hml LALT F &kp G &kp H &hmr LALT J &hmr LSHFT K &hmr LCTRL L &hmr LGUI SEMI &trans
+            &trans &hml RALT Z &kp X        &kp C        &kp V       &kp B &kp N &kp M       &kp COMMA    &kp DOT      &hmr RALT FSLH &trans
+                                              &to BASE &lt NUM TAB &lt NAV SPACE &lt NAV SPACE &lt SYM ENTER &to BASE
             >;
         };
 
@@ -148,13 +159,13 @@
             >;
         };
 
-        mouse {
-            display-name = "MOU";
+        nav {
+            display-name = "NAV";
             bindings = <
-            &trans &trans &trans &trans &trans &trans           &trans &trans &trans &trans &trans &trans
-            &trans &trans &trans &trans &trans &trans           &trans &trans &trans &trans &trans &trans
-            &trans &trans &trans &trans &trans &trans           &trans &trans &trans &trans &trans &trans
-                            &mkp MCLK &mkp LCLK &mkp RCLK       &mkp LCLK &mkp RCLK &mkp MCLK
+            &trans &trans &trans &trans &trans &trans       &trans &kp HOME  &kp UP   &kp END   &kp PSCRN       &trans
+            &trans &trans &trans &trans &trans &trans       &trans &kp LEFT  &kp DOWN &kp RIGHT &kp SLCK        &trans
+            &trans &trans &trans &trans &trans &tog NAV     &trans &kp PG_UP &kp INS  &kp PG_DN &kp PAUSE_BREAK &trans
+                                 &trans &trans &trans       &trans &trans    &trans
             >;
         };
 
@@ -165,6 +176,16 @@
             &trans &kp F5 &kp F6  &kp F7  &kp F8  &trans       &trans &trans &trans &trans &trans &trans
             &trans &kp F1 &kp F2  &kp F3  &kp F4  &tog FN      &trans &trans &trans &trans &trans &trans
                                   &trans  &trans  &trans       &trans &trans &trans
+            >;
+        };
+
+        mouse {
+            display-name = "MOU";
+            bindings = <
+            &trans &trans &trans &trans &trans &trans           &trans &trans &trans &trans &trans &trans
+            &trans &trans &trans &trans &trans &trans           &trans &trans &trans &trans &trans &trans
+            &trans &trans &trans &trans &trans &trans           &trans &trans &trans &trans &trans &trans
+                            &mkp MCLK &mkp LCLK &mkp RCLK       &mkp LCLK &mkp RCLK &mkp MCLK
             >;
         };
 

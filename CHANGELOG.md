@@ -3,6 +3,19 @@
 Notable changes to this fork. Entries are dated rather than versioned, since the repo ships firmware
 builds rather than releases.
 
+## 2026-12-15: QWERTY layer
+
+### Added
+
+- A QWERTY base layer (`QWE` on screen) with the same home-row mods. The outer right thumb key switches
+  from GAL to QWERTY, and the same key, or the outer left thumb, switches back.
+
+### Changed
+
+- The trackpad's touch layer and scroll layers are now set from the keymap rather than by fixed indices
+  in `toucan.dtsi`. That frees the layer order: GAL, QWE, SYM, NUM, NAV, FN, then MOU on top. The pad
+  behaves exactly as before: touch-clicks on the thumbs, and scrolling while NAV or SYM is held.
+
 ## 2026-12-15: Typing preferences and short layer names
 
 ### Added
