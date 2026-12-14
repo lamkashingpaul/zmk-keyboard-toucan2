@@ -1,0 +1,61 @@
+# CLAUDE.md
+
+A fork of [beekeeb/zmk-keyboard-toucan2](https://github.com/beekeeb/zmk-keyboard-toucan2). It is both the
+Toucan shield module and the owner's ZMK user config. `master` is the owner's line. The `upstream` remote is the
+vendor; fetch it over HTTPS (`https://github.com/beekeeb/zmk-keyboard-toucan2.git`), because its SSH URL is
+rejected.
+
+## Hardware
+
+- **36-key build** (3x5+3 per half) of a board whose matrix, physical layout and `config/toucan.json`
+  describe 42 keys. Positions 0, 11, 12, 23, 24 and 35 have no switch. Keep them `&trans` in every layer,
+  and place every binding and combo inside the 36-key core.
+- Two matrix columns are wired to P0.09/P0.10, the nRF52840 NFC pads. The `&uicr { nfct-pins-as-gpios; }`
+  block in `toucan.dtsi` is what makes them GPIO; it belongs to the matrix, not to NFC.
+
+## Keymap: `config/toucan.keymap`
+
+- This file is what ships. `boards/shields/toucan/toucan.keymap` is the vendor's default and is unused.
+- **Layer indices are load-bearing.** The trackpad's input processors in `toucan.dtsi` turn on layer 4 while
+  the pad is touched, and scroll while layer 1 or 2 is active. So MOU stays at 4 and NAV/SYM at 1/2. A new
+  layer goes at index 5 or above, and a base-style layer such as QWERTY has no valid slot until those
+  processors change.
+- The layout is derived from the owner's Eyelash Corne config (`../zmk-config-eyelash-corne`, private): the
+  Galium base, `hml`/`hmr` timings, and combos. Treat it as the reference for intent, then re-derive for
+  Toucan's positions. When remapping positions, check every binding with a script against the position
+  map; eyeballing it has already let a typo through.
+- `display-name` is 5 characters at most. The status screen's 18 px font fits about 5 characters in its
+  ~120 px.
+
+## Kconfig
+
+- `config/toucan_{left,right}.conf` are symlinks to `boards/shields/toucan/toucan_*.conf`, so edit the shield
+  files. Host-facing options (NKRO, passkey) only matter on the left (central) half.
+- Leave `ZMK_KSCAN_EVENT_QUEUE_SIZE` and the split position queue sizes at their defaults. ZMK timestamps key
+  events when they leave the queue, so a deeper queue skews hold-tap timing into accidental home-row mods
+  (measured on the Eyelash; see its CHANGELOG).
+
+## Display: `boards/shields/nice_view_gem/`
+
+- A Toucan-specific status screen: one 144x168 canvas, ported to LVGL 9 (an L8 canvas buffer, I1 images,
+  and layer-based `canvas_draw_*` helpers in `widgets/util.c`). Upstream M165437/nice-view-gem targets the
+  160x68 nice!view and cannot replace it.
+- When the vendor ports to ZMK 0.4 themselves, expect merge conflicts here, and keep this port unless theirs
+  covers the same screens.
+
+## ZMK version
+
+- ZMK and `zmk-rgbled-widget` are pinned to `main` commits in `config/west.yml`, and the reusable workflow
+  ref in `.github/workflows/build.yml` matches the ZMK commit, because `v0.4` was not tagged yet. Move all
+  three together; once `v0.4` exists, that means `v0.4` for ZMK and the matching widget tag.
+
+## Building
+
+- CI: every push builds `build.yaml`. The run's `toucan2-firmware` artifact holds `toucan2_left.uf2`,
+  `toucan2_right.uf2` and `toucan2_settings_reset.uf2`.
+- Local: use ZMK's Docker image `zmkfirmware/zmk-build-arm:4.1` with a west workspace initialised from
+  `config/west.yml` (`west init -l config && west update && west zephyr-export`, the last one inside each
+  container run). Then:
+  `west build -p -s zmk/app -b xiao_ble//zmk [-S studio-rpc-usb-uart] -- -DSHIELD="<shields from build.yaml>" -DZMK_CONFIG=<repo>/config -DZMK_EXTRA_MODULES=<repo>`.
+  To check that a Kconfig change does exactly what was intended, diff `build/zephyr/.config` before and
+  after.
