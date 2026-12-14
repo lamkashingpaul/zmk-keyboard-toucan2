@@ -1,0 +1,4 @@
+&tps43_trackpad {
+    /delete-property/ invert-scroll-y;
+    invert-scroll-x;
+};

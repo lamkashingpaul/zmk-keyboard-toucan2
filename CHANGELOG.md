@@ -3,6 +3,17 @@
 Notable changes to this fork. Entries are dated rather than versioned, since the repo ships firmware
 builds rather than releases.
 
+## 2026-12-15: Trackpad for Windows, natural scrolling
+
+### Changed
+
+- Trackpad gestures send Windows shortcuts instead of macOS ones. Pinch zooms the page (Ctrl + `-`/`=`)
+  rather than opening Windows Magnifier. 3-finger swipes: up opens Task View (Win + Tab), down shows the
+  desktop (Win + D), and left/right snap the window to that half of the screen (Win + ←/→).
+- Two-finger scrolling is natural on both axes: the content follows the fingers, so moving the fingers up
+  scrolls down the page. Scrolling with one finger while NAV or SYM is held already worked this way, and
+  3-finger swipes keep their directions.
+
 ## 2026-12-15: Screen VCOM inversion
 
 ### Added

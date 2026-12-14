@@ -29,6 +29,16 @@
     };
 };
 
+// toucan.dtsi sends macOS gesture shortcuts unless TOUCAN_WIN_MODE is defined inside it; this keyboard
+// is used with Windows, so set the vendor's Windows shortcuts here.
+&zip_zoom_mapper {
+    bindings = <&kp LC(MINUS)>, <&kp LC(EQUAL)>;
+};
+
+&swipe_button_mapper {
+    bindings = <&kp LG(TAB)>, <&kp LG(RIGHT)>, <&kp LG(D)>, <&kp LG(LEFT)>;
+};
+
 / {
     behaviors {
         hml: home_row_mod_left {

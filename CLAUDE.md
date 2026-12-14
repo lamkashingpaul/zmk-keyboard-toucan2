@@ -21,6 +21,11 @@ rejected.
   `&trackpad_listener` scroller with the `MOUSE`, `NAV` and `SYM` defines. Change layer order through the
   defines and the overrides follow. Keep MOU as the highest layer so touch-clicks win over every other layer,
   and keep QWERTY below SYM/NUM/NAV so those still override it.
+- Trackpad customisation lives in this config, and the vendor's `toucan.dtsi` and shield overlays stay stock.
+  Gesture shortcuts are overridden in the keymap (`&zip_zoom_mapper`, `&swipe_button_mapper`) with the
+  Windows set. Driver properties go in `config/toucan_right.overlay`, which ZMK applies after the shield
+  overlay, because the `&tps43_trackpad` node exists only on the right half and so can't be referenced
+  from the shared keymap.
 - Home-row mods (`hml`/`hmr`) resolve as a hold only when the opposite hand or a thumb is pressed
   (`hold-trigger-key-positions` with `hold-trigger-on-release`), so same-hand rolls stay letters. Keep
   the `KEYS_*` position macros in step with the layout whenever positions change.
