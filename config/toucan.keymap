@@ -1,5 +1,6 @@
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/bt.h>
+#include <dt-bindings/zmk/input_transform.h>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/outputs.h>
 #include <dt-bindings/zmk/pointing.h>
@@ -26,6 +27,13 @@
 &trackpad_listener {
     scroller {
         layers = <NAV SYM>;
+        // A layer override replaces the base processors, so it also handles the driver's two-finger scroll,
+        // which is already natural. Flip X before the scroll mapper so only one-finger movement is inverted.
+        input-processors = <
+            &zip_xy_transform INPUT_TRANSFORM_X_INVERT
+            &zip_xy_to_scroll_mapper
+            &zip_scroll_scaler 1 20
+        >;
     };
 };
 

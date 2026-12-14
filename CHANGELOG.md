@@ -3,6 +3,14 @@
 Notable changes to this fork. Entries are dated rather than versioned, since the repo ships firmware
 builds rather than releases.
 
+## 2026-12-15: Sideways scroll while holding NAV or SYM
+
+### Fixed
+
+- Two-finger sideways scrolling went the old (non-natural) direction while Space (NAV) or Enter (SYM) was
+  held: that mode's sideways flip, meant for one-finger scrolling, also caught the two-finger scroll. The
+  flip now applies only to one-finger movement, so both kinds of scrolling are natural in every mode.
+
 ## 2026-12-15: Update policy
 
 ### Changed
