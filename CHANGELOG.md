@@ -21,12 +21,12 @@ builds rather than releases.
 
 - Layer names GAL/SYM/NUM. The status screen fits at most five characters of a layer name.
 
-## 2026-12-15: Galium layout
+## 2026-12-15: Gallium layout
 
 ### Changed
 
 - `config/toucan.keymap` now has the owner's layout:
-  - A Galium base layer with home-row mods (GUI/Ctrl/Shift/Alt under the four fingers of each hand).
+  - A Gallium base layer with home-row mods (GUI/Ctrl/Shift/Alt under the four fingers of each hand).
     A mod only resolves as a hold when the other hand or a thumb is pressed, so same-hand rolls stay
     letters.
   - SYMBOL, NUMBER (digits, Bluetooth profiles, media), NAV and FN layers. Holding NAV and NUMBER together
