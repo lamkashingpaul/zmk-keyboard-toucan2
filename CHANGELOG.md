@@ -3,12 +3,19 @@
 Notable changes to this fork. Entries are dated rather than versioned, since the repo ships firmware
 builds rather than releases.
 
-## 2026-12-15: Eyelash preferences and short layer names
+## 2026-12-15: Typing preferences and short layer names
 
 ### Added
 
-- NKRO and BLE passkey entry on the central (left) half.
-- 8 ms press/release debounce and +8 dBm BLE transmit power on both halves, matching the Eyelash Corne.
+- NKRO on the central (left) half: every simultaneously held key reaches the computer, instead of the
+  6-key limit of the default boot-keyboard report.
+- BLE passkey entry on the central half. Pairing a new computer requires typing the code it shows on the
+  keyboard, so a nearby device can't pair silently.
+- 8 ms press/release debounce on both halves (ZMK's default is 5 ms). A key must read steady for 8 ms
+  before a press or release counts, which filters switch chatter that would otherwise cause doubled or
+  dropped letters.
+- +8 dBm BLE transmit power on both halves (the default is 0 dBm). This gives a stronger link to the
+  computer and between the halves, at a small battery cost.
 
 ### Changed
 
@@ -18,18 +25,23 @@ builds rather than releases.
 
 ### Changed
 
-- `config/toucan.keymap` now carries the owner's daily layout from the Eyelash Corne: GALIUM base with
-  home-row mods, SYMBOL, NUMBER, NAV and FN layers, the NAV+NUMBER tri-layer, and the Esc/Del/Backspace/
-  Enter/caps-word/Caps Lock combos, all remapped to Toucan positions. Nothing is bound on the outer pinky
-  columns, which the 36-key build lacks.
+- `config/toucan.keymap` now has the owner's layout:
+  - A Galium base layer with home-row mods (GUI/Ctrl/Shift/Alt under the four fingers of each hand).
+    A mod only resolves as a hold when the other hand or a thumb is pressed, so same-hand rolls stay
+    letters.
+  - SYMBOL, NUMBER (digits, Bluetooth profiles, media), NAV and FN layers. Holding NAV and NUMBER together
+    opens FN.
+  - Two-key and four-key combos for Esc, Del, Backspace, Enter, caps-word and Caps Lock.
+  - Nothing is bound on the outer pinky columns, which the 36-key build lacks.
 - Layers are ordered around the stock trackpad processors: touch turns on layer 4, and layers 1–2 scroll.
 
-### Not carried over
+### Left out
 
-- QWERTY, GAMING and G NUM: a QWERTY base would have to sit on a scroll layer.
-- The soft-off combo: the existing 60-minute idle deep sleep already powers the keyboard down when
+- A QWERTY base and gaming layers: a second base layer must sit below the momentary layers, and the
+  only free slots there (1–2) are the trackpad's scroll layers, so the pad would scroll all the time.
+- Soft-off: the existing 60-minute idle deep sleep already powers the keyboard down when
   left alone, and wakes on any key.
-- The Eyelash centre-key mouse controls: the trackpad replaces them.
+- Mouse-movement keys: the trackpad covers pointing.
 
 ## 2026-12-14: Port to ZMK 0.4 pre-release (Zephyr 4.1)
 

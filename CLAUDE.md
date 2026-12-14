@@ -20,10 +20,11 @@ rejected.
   the pad is touched, and scroll while layer 1 or 2 is active. So MOU stays at 4 and NAV/SYM at 1/2. A new
   layer goes at index 5 or above, and a base-style layer such as QWERTY has no valid slot until those
   processors change.
-- The layout is derived from the owner's Eyelash Corne config (`../zmk-config-eyelash-corne`, private): the
-  Galium base, `hml`/`hmr` timings, and combos. Treat it as the reference for intent, then re-derive for
-  Toucan's positions. When remapping positions, check every binding with a script against the position
-  map; eyeballing it has already let a typo through.
+- Home-row mods (`hml`/`hmr`) resolve as a hold only when the opposite hand or a thumb is pressed
+  (`hold-trigger-key-positions` with `hold-trigger-on-release`), so same-hand rolls stay letters. Keep
+  the `KEYS_*` position macros in step with the layout whenever positions change.
+- When moving bindings between positions, check every binding with a script against the position map;
+  eyeballing it has already let a typo through.
 - `display-name` is 5 characters at most. The status screen's 18 px font fits about 5 characters in its
   ~120 px.
 
@@ -35,8 +36,9 @@ rejected.
   chose it over soft-off. Soft-off here would also need a `zmk,soft-off-wakeup-sources` node, or each half
   could only be woken by its reset button.
 - Leave `ZMK_KSCAN_EVENT_QUEUE_SIZE` and the split position queue sizes at their defaults. ZMK timestamps key
-  events when they leave the queue, so a deeper queue skews hold-tap timing into accidental home-row mods
-  (measured on the Eyelash; see its CHANGELOG).
+  events when they leave the queue rather than when they are scanned. A deeper queue lets events wait
+  longer, the late timestamp pushes past `tapping-term-ms`, and home-row mods fire as holds while typing
+  fast.
 
 ## Display: `boards/shields/nice_view_gem/`
 
