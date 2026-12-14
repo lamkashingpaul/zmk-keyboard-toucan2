@@ -16,20 +16,6 @@ rejected.
 ## Keymap: `config/toucan.keymap`
 
 - This file is what ships. `boards/shields/toucan/toucan.keymap` is the vendor's default and is unused.
-- **The trackpad's layer hooks are set in the keymap.** `toucan.dtsi` hardcodes them as indices (touch →
-  layer 4, scroll on layers 1–2), and the keymap overrides `&is_touching_processor` and the
-  `&trackpad_listener` scroller with the `MOUSE`, `NAV` and `SYM` defines. Change layer order through the
-  defines and the overrides follow. Keep MOU as the highest layer so touch-clicks win over every other layer,
-  and keep QWERTY below SYM/NUM/NAV so those still override it.
-- Trackpad customisation lives in this config, and the vendor's `toucan.dtsi` and shield overlays stay stock.
-  Gesture shortcuts are overridden in the keymap (`&zip_zoom_mapper`, `&swipe_button_mapper`) with the
-  Windows set. Driver properties go in `config/toucan_right.overlay`, which ZMK applies after the shield
-  overlay, because the `&tps43_trackpad` node exists only on the right half and so can't be referenced
-  from the shared keymap.
-- The trackpad driver is the owner's copy, `lamkashingpaul/zmk_driver_azoteq`, branch `toucan`: the vendor's
-  `main` plus cherry-picked tap-drag commits. `config/west.yml` pins it by commit. To take vendor driver
-  updates, rebase `toucan` onto beekeeb's `main`, push it, and move the pin. Don't pin a branch name, so
-  that only reviewed commits get built.
 - Home-row mods (`hml`/`hmr`) resolve as a hold only when the opposite hand or a thumb is pressed
   (`hold-trigger-key-positions` with `hold-trigger-on-release`), so same-hand rolls stay letters. Keep
   the `KEYS_*` position macros in step with the layout whenever positions change.
@@ -37,6 +23,26 @@ rejected.
   eyeballing it has already let a typo through.
 - `display-name` is 5 characters at most. The status screen's 18 px font fits about 5 characters in its
   ~120 px.
+
+## Trackpad
+
+- The pad is on the right half; its driver runs there, and its input processors run on the left (central)
+  half, so gesture and layer changes need the left firmware and driver changes need the right.
+- **The trackpad's layer hooks are set in the keymap.** `toucan.dtsi` hardcodes them as indices (touch →
+  layer 4, scroll on layers 1–2), and the keymap overrides `&is_touching_processor` and the
+  `&trackpad_listener` scroller with the `MOUSE`, `NAV` and `SYM` defines. Change layer order through the
+  defines and the overrides follow. Keep MOU as the highest layer so touch-clicks win over every other layer,
+  and keep QWERTY below SYM/NUM/NAV so those still override it.
+- MOU is active whenever a finger is on the pad, so its thumb bindings replace the typing thumbs during any
+  touch. Anything bound in MOU outside the thumbs would do the same to typing keys; keep the rest `&trans`.
+- Customisation lives in this config, and the vendor's `toucan.dtsi` and shield overlays stay stock.
+  Gesture shortcuts are overridden in the keymap (`&zip_zoom_mapper`, `&swipe_button_mapper`) with the
+  Windows set. Driver properties go in `config/toucan_right.overlay`, which ZMK applies after the shield
+  overlay, because the `&tps43_trackpad` node exists only on the right half and so can't be referenced
+  from the shared keymap.
+- The driver is the owner's copy, `lamkashingpaul/zmk_driver_azoteq`, branch `toucan`: the vendor's `main`
+  plus cherry-picked tap-drag commits. To take vendor driver updates, rebase `toucan` onto beekeeb's
+  `main`, push it, and move the pin.
 
 ## Kconfig
 
@@ -63,9 +69,13 @@ rejected.
 
 ## ZMK version
 
-- ZMK and `zmk-rgbled-widget` are pinned to `main` commits in `config/west.yml`, and the reusable workflow
-  ref in `.github/workflows/build.yml` matches the ZMK commit, because `v0.4` was not tagged yet. Move all
-  three together; once `v0.4` exists, that means `v0.4` for ZMK and the matching widget tag.
+- ZMK deliberately tracks `main`, not releases. The owner updates to get a specific feature from `main`, not
+  to keep current or to follow a tag.
+- Every project in `config/west.yml` is pinned by commit, so a build changes only when a pin moves; never
+  pin a branch name. ZMK, `zmk-rgbled-widget` and the reusable workflow ref in
+  `.github/workflows/build.yml` move together. When they move, check that the `toucan` driver branch still
+  builds, and read the ZMK changes in between for effects on hold-taps, combos, the display, pointing and
+  sleep.
 
 ## Building
 

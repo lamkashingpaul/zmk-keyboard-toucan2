@@ -3,6 +3,16 @@
 Notable changes to this fork. Entries are dated rather than versioned, since the repo ships firmware
 builds rather than releases.
 
+## 2026-12-15: Update policy
+
+### Changed
+
+- ZMK stays on its `main` branch on purpose, and moves only to pick up a wanted feature; there is no plan
+  to follow the official `v0.4` release.
+- `zmk-input-zoom` (the pinch-to-zoom module) is pinned to its current commit instead of following the
+  vendor's `main` branch, so every dependency is fixed and a vendor push can't change a build unreviewed.
+  The firmware is unchanged.
+
 ## 2026-12-15: Trackpad double-tap-and-drag
 
 ### Added

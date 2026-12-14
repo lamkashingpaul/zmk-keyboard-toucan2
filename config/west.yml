@@ -14,7 +14,7 @@ manifest:
     - name: zmk
       remote: zmkfirmware
       import: app/west.yml
-      # v0.4 is not tagged yet: this is the main commit carrying the Zephyr 4.1 release candidate.
+      # Deliberately a ZMK main commit, not a release; it moves with the workflow ref in .github/workflows/build.yml.
       revision: 603bc3c75759ae59ead26d7e772f91157833a2e8
     - name: zmk-rgbled-widget
       remote: caksoylar
@@ -25,6 +25,6 @@ manifest:
       revision: 182bc0d2cd0cee9f404183e397949a09ccb08f60
     - name: zmk-input-zoom
       remote: beekeeb
-      revision: main
+      revision: 91bbe0c0e02145da50c9df798489479d28be1804
   self:
     path: config
