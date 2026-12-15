@@ -3,6 +3,21 @@
 Notable changes to this fork. Entries are dated rather than versioned, since the repo ships firmware
 builds rather than releases.
 
+## 2026-12-15: Deep sleep freeze
+
+### Fixed
+
+- After an hour untouched, the left half froze instead of going to sleep: the screen stayed on the normal
+  status, keys did nothing, the host lost the connection, and only the power switch brought it back. The
+  screen update made just before sleep ran outside the display's own thread, which crashed the firmware.
+  It now runs on the display thread, and the board sleeps and wakes on a key press.
+
+### Changed
+
+- The screen goes blank in deep sleep instead of showing the "SLEEP" picture. Deep sleep stops the
+  screen's polarity flipping, and a picture held for hours without it could leave a ghost image. The
+  sleep timeout stays at 60 minutes.
+
 ## 2026-12-15: Sideways scroll while holding NAV or SYM
 
 ### Fixed

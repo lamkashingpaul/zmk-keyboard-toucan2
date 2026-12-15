@@ -64,6 +64,12 @@ rejected.
 - VCOM inversion (`serial-vcom-inversion`, 33 ms) protects the panel from burn-in. Its thread priority is
   set to 11 in `Kconfig.defconfig`: the driver default (3) would preempt the Bluetooth threads (5–8) that
   deliver keystrokes.
+- Call LVGL only on the display work queue (`zmk_display_work_q()`). Event listeners run on the system work
+  queue, which is cooperative and has too little stack for a render. Drawing from there froze the board on
+  its way into deep sleep, and a firmware crash halts until power-cycled. The sleep screen is queued to the
+  display thread and waited for, because the board powers off as soon as the listener returns.
+- The screen goes blank in deep sleep. VCOM inversion stops while the chip is off, and a picture held
+  overnight could ghost. The panel's DISP pin isn't wired, so it can't be switched off.
 - When the vendor ports to ZMK 0.4 themselves, expect merge conflicts here, and keep this port unless theirs
   covers the same screens.
 

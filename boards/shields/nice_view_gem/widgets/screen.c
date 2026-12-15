@@ -59,8 +59,8 @@ static void draw_top(lv_obj_t *widget, const struct status_state *state) {
     lv_obj_t *canvas = lv_obj_get_child(widget, 0);
     fill_background(canvas);
 
+    // Deep sleep stops the VCOM inversion, so a picture left on the panel overnight could ghost.
     if (is_sleep_screen_active()) {
-        draw_sleep_screen(canvas);
         return;
     }
 
@@ -226,6 +226,19 @@ static void force_redraw_all_widgets(void) {
     }
 }
 
+#define SLEEP_SCREEN_DRAW_TIMEOUT_MS 1000
+
+static K_SEM_DEFINE(sleep_screen_drawn, 0, 1);
+
+static void draw_sleep_screen_work_handler(struct k_work *work) {
+    set_sleep_screen_active(true);
+    force_redraw_all_widgets();
+    lv_refr_now(NULL);
+    k_sem_give(&sleep_screen_drawn);
+}
+
+static K_WORK_DEFINE(draw_sleep_screen_work, draw_sleep_screen_work_handler);
+
 static int display_activity_event_handler(const zmk_event_t *eh) {
     struct zmk_activity_state_changed *ev = as_zmk_activity_state_changed(eh);
     if (ev == NULL) {
@@ -239,12 +252,11 @@ static int display_activity_event_handler(const zmk_event_t *eh) {
         //force_redraw_all_widgets();
         break;
     case ZMK_ACTIVITY_SLEEP:
-        set_sleep_screen_active(true);
-        force_redraw_all_widgets();
-        // Force LVGL to process pending updates and flush to display hardware
-        // before the CPU enters deep sleep
-        lv_task_handler();
-        lv_refr_now(NULL);
+        // This listener runs on the cooperative system work queue. LVGL is not thread-safe and only the display
+        // thread has the stack for a render, so draw there. Wait for it: the board powers off when this returns.
+        k_sem_reset(&sleep_screen_drawn);
+        k_work_submit_to_queue(zmk_display_work_q(), &draw_sleep_screen_work);
+        k_sem_take(&sleep_screen_drawn, K_MSEC(SLEEP_SCREEN_DRAW_TIMEOUT_MS));
         break;
     default:
         break; // ignore other states (like IDLE)
