@@ -3,6 +3,14 @@
 Notable changes to this fork. Entries are dated rather than versioned, since the repo ships firmware
 builds rather than releases.
 
+## 2026-12-27: Live battery level on USB
+
+### Changed
+
+- Each half keeps updating its battery level once a minute while it is plugged in, and once when it is
+  plugged in or unplugged. Before, the reading stopped after 30 seconds without a touch on that half, so the
+  screen could show an old level for hours while charging. On battery nothing changes.
+
 ## 2026-12-15: Deep sleep freeze
 
 ### Fixed

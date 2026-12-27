@@ -1,0 +1,5 @@
+if(CONFIG_ZMK_BATTERY_REPORTING AND CONFIG_USB_DEVICE_STACK)
+  zephyr_library()
+  zephyr_library_include_directories(${CMAKE_SOURCE_DIR}/include)
+  zephyr_library_sources(usb_battery_refresh.c)
+endif()

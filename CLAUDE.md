@@ -51,6 +51,9 @@ rejected.
 - Power saving is the idle deep sleep (`ZMK_SLEEP`, 60 min, any key wakes, skipped on USB power). The owner
   chose it over soft-off. Soft-off here would also need a `zmk,soft-off-wakeup-sources` node, or each half
   could only be woken by its reset button.
+- `boards/shields/toucan/usb_battery_refresh.c` keeps each half's battery level live on USB, because ZMK stops
+  reading it when idle. It submits ZMK's own `battery_work`, which is not a public API, so a ZMK move that
+  renames it fails at link time. Each half reads only its own battery, so changes here need both halves flashed.
 - Leave `ZMK_KSCAN_EVENT_QUEUE_SIZE` and the split position queue sizes at their defaults. ZMK timestamps key
   events when they leave the queue rather than when they are scanned. A deeper queue lets events wait
   longer, the late timestamp pushes past `tapping-term-ms`, and home-row mods fire as holds while typing
