@@ -54,6 +54,11 @@ rejected.
 - `boards/shields/toucan/usb_battery_refresh.c` keeps each half's battery level live on USB, because ZMK stops
   reading it when idle. It submits ZMK's own `battery_work`, which is not a public API, so a ZMK move that
   renames it fails at link time. Each half reads only its own battery, so changes here need both halves flashed.
+- The charging bolts follow the XIAO charger's status pin (P0.17, low while charging), polled in `charger_pin.c`
+  only on USB. The pin is disconnected on battery, where its pull-up could leak through the unpowered charger.
+- The right half reports charging through its own GATT service (`charging_relay_right.c`), which the left finds
+  and subscribes to once the split link is encrypted (`charging_relay_left.c`). Keep the service's name sorting
+  after ZMK's `split_svc`: handles follow name order, and shifting ZMK's would mismatch stored subscriptions.
 - Leave `ZMK_KSCAN_EVENT_QUEUE_SIZE` and the split position queue sizes at their defaults. ZMK timestamps key
   events when they leave the queue rather than when they are scanned. A deeper queue lets events wait
   longer, the late timestamp pushes past `tapping-term-ms`, and home-row mods fire as holds while typing

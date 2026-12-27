@@ -1,0 +1,7 @@
+#pragma once
+
+#include <zephyr/bluetooth/uuid.h>
+
+#define TOUCAN_CHARGING_UUID(num) BT_UUID_128_ENCODE(num, 0x3d1c, 0x4e0b, 0x9a57, 0x6f0c2b8e41d3)
+#define TOUCAN_CHARGING_SERVICE_UUID TOUCAN_CHARGING_UUID(0x7a5e0000)
+#define TOUCAN_CHARGING_STATE_UUID TOUCAN_CHARGING_UUID(0x7a5e0001)

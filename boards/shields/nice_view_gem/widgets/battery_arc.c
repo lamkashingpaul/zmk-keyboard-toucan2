@@ -4,6 +4,8 @@
 
 #define DOT_RADIUS      3
 #define BATTERY_DOTS    10
+#define BOLT_CENTER_X   36
+#define BOLT_Y          57
 
 static const lv_point_t bat_dots_left[BATTERY_DOTS] = {
     { 14, 53}, { 12, 43}, { 14, 32}, { 21, 24}, { 31, 20},
@@ -60,4 +62,8 @@ static void draw_battery_labels(lv_obj_t *canvas, uint8_t level)
 void draw_battery_status(lv_obj_t *canvas, const struct status_state *state) {
     draw_battery_arc(canvas, bat_dots_left, state->battery, true);
     draw_battery_labels(canvas, state->battery);
+
+    if (state->charging) {
+        draw_charging_bolt(canvas, BOLT_CENTER_X, BOLT_Y);
+    }
 }

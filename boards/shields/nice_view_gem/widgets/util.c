@@ -2,6 +2,8 @@
 #include "util.h"
 #include <ctype.h>
 
+LV_IMAGE_DECLARE(bolt);
+
 
 void to_uppercase(char *str) {
     for (int i = 0; str[i] != '\0'; i++) {
@@ -65,4 +67,11 @@ void canvas_draw_img(lv_obj_t *canvas, int32_t x, int32_t y, const lv_image_dsc_
     lv_draw_image(&layer, img_dsc, &coords);
 
     lv_canvas_finish_layer(canvas, &layer);
+}
+
+void draw_charging_bolt(lv_obj_t *canvas, int32_t center_x, int32_t y) {
+    lv_draw_image_dsc_t img_dsc;
+    lv_draw_image_dsc_init(&img_dsc);
+
+    canvas_draw_img(canvas, center_x - bolt.header.w / 2, y, &bolt, &img_dsc);
 }

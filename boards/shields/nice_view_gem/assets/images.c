@@ -573,3 +573,36 @@ const lv_image_dsc_t toucan_logo = {
   .data_size = 512,
   .data = toucan_logo_map,
 };
+
+/* Charging bolt, from ZMK's nice_view shield. Copyright (c) 2023 The ZMK Contributors, SPDX-License-Identifier: MIT */
+const LV_ATTRIBUTE_MEM_ALIGN LV_ATTRIBUTE_LARGE_CONST uint8_t bolt_map[] = {
+    0x00, 0x00, 0x00, 0x00, /*Color of index 0*/
+    0xff, 0xff, 0xff, 0xff, /*Color of index 1*/
+
+    0x08, 0x00,
+    0x08, 0x00,
+    0x18, 0x00,
+    0x18, 0x00,
+    0x38, 0x00,
+    0x38, 0x00,
+    0x78, 0x00,
+    0x7f, 0x80,
+    0xff, 0x00,
+    0x0f, 0x00,
+    0x0e, 0x00,
+    0x0e, 0x00,
+    0x0c, 0x00,
+    0x0c, 0x00,
+    0x08, 0x00,
+    0x08, 0x00,
+};
+
+const lv_image_dsc_t bolt = {
+    .header.magic = LV_IMAGE_HEADER_MAGIC,
+    .header.cf = LV_COLOR_FORMAT_I1,
+    .header.w = 9,
+    .header.h = 16,
+    .header.stride = 2,
+    .data_size = sizeof(bolt_map),
+    .data = bolt_map,
+};

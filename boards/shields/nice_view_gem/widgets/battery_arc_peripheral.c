@@ -4,6 +4,8 @@
 
 #define DOT_RADIUS      3
 #define BATTERY_DOTS    10
+#define BOLT_CENTER_X   108
+#define BOLT_Y          57
 
 static const lv_point_t bat_dots_peripheral[BATTERY_DOTS] = {
     { 86, 53}, { 84, 43}, { 86, 32}, { 93, 24}, {103, 20},
@@ -57,8 +59,14 @@ static void draw_battery_labels_peripheral(lv_obj_t *canvas, uint8_t level)
 
 void draw_battery_peripheral_status(lv_obj_t *canvas, const struct status_state *state) {
     uint8_t level = state->battery_p;
-    if (level > 0) {
-        draw_battery_arc_peripheral(canvas, bat_dots_peripheral, level, true);
-        draw_battery_labels_peripheral(canvas, level);
+    if (level == 0) {
+        return;
+    }
+
+    draw_battery_arc_peripheral(canvas, bat_dots_peripheral, level, true);
+    draw_battery_labels_peripheral(canvas, level);
+
+    if (state->charging_p) {
+        draw_charging_bolt(canvas, BOLT_CENTER_X, BOLT_Y);
     }
 }

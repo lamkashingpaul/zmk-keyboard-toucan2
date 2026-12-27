@@ -21,6 +21,8 @@ LOG_MODULE_DECLARE(zmk, CONFIG_ZMK_LOG_LEVEL);
 #include <zmk/usb.h>
 #include <zmk/split/central.h>
 
+#include <charging_state.h>
+
 #if defined(CONFIG_TOUCAN_STATUS_SCREEN) && CONFIG_TOUCAN_STATUS_SCREEN == 2
 #include "battery_arc.h"
 #include "battery_arc_peripheral.h"
@@ -81,9 +83,6 @@ static void draw_top(lv_obj_t *widget, const struct status_state *state) {
 // L
 static void set_battery_status(struct zmk_widget_screen *widget,
                                struct battery_status_state state) {
-#if IS_ENABLED(CONFIG_USB_DEVICE_STACK)
-    widget->state.charging = state.usb_present;
-#endif /* IS_ENABLED(CONFIG_USB_DEVICE_STACK) */
     widget->state.battery = state.level;
 
     draw_top(widget->obj, &widget->state);
@@ -99,9 +98,6 @@ static struct battery_status_state battery_status_get_state(const zmk_event_t *e
 
     return (struct battery_status_state){
         .level = (ev != NULL) ? ev->state_of_charge : zmk_battery_state_of_charge(),
-#if IS_ENABLED(CONFIG_USB_DEVICE_STACK)
-        .usb_present = zmk_usb_is_powered(),
-#endif /* IS_ENABLED(CONFIG_USB_DEVICE_STACK) */
     };
 }
 
@@ -109,17 +105,10 @@ ZMK_DISPLAY_WIDGET_LISTENER(widget_battery_status, struct battery_status_state,
                             battery_status_update_cb, battery_status_get_state);
 
 ZMK_SUBSCRIPTION(widget_battery_status, zmk_battery_state_changed);
-#if IS_ENABLED(CONFIG_USB_DEVICE_STACK)
-ZMK_SUBSCRIPTION(widget_battery_status, zmk_usb_conn_state_changed);
-#endif /* IS_ENABLED(CONFIG_USB_DEVICE_STACK) */
 
 // R
 static void set_battery_peripheral_status(struct zmk_widget_screen *widget,
                                struct battery_peripheral_status_state state) {
-#if IS_ENABLED(CONFIG_USB_DEVICE_STACK)
-    widget->state.charging_p = state.usb_present;
-#endif /* IS_ENABLED(CONFIG_USB_DEVICE_STACK) */
-
     uint8_t level;
     zmk_split_central_get_peripheral_battery_level(0, &level);
 
@@ -139,9 +128,6 @@ static struct battery_peripheral_status_state battery_peripheral_status_get_stat
 
     return (struct battery_peripheral_status_state){
         .level = ev->state_of_charge,
-#if IS_ENABLED(CONFIG_USB_DEVICE_STACK)
-        .usb_present = zmk_usb_is_powered(),
-#endif /* IS_ENABLED(CONFIG_USB_DEVICE_STACK) */
     };
 }
 
@@ -149,6 +135,27 @@ ZMK_DISPLAY_WIDGET_LISTENER(widget_battery_peripheral_status, struct battery_per
                             battery_peripheral_status_update_cb, battery_peripheral_status_get_state);
 
 ZMK_SUBSCRIPTION(widget_battery_peripheral_status, zmk_peripheral_battery_state_changed);
+
+/**
+ * Charging status
+ **/
+
+static void charging_status_update_cb(struct toucan_charging_state_changed state) {
+    struct zmk_widget_screen *widget;
+    SYS_SLIST_FOR_EACH_CONTAINER(&widgets, widget, node) {
+        widget->state.charging = state.left;
+        widget->state.charging_p = state.right;
+        draw_top(widget->obj, &widget->state);
+    }
+}
+
+static struct toucan_charging_state_changed charging_status_get_state(const zmk_event_t *_eh) {
+    return toucan_charging_state();
+}
+
+ZMK_DISPLAY_WIDGET_LISTENER(widget_charging_status, struct toucan_charging_state_changed,
+                            charging_status_update_cb, charging_status_get_state)
+ZMK_SUBSCRIPTION(widget_charging_status, toucan_charging_state_changed);
 
 /**
  * Layer status
@@ -310,6 +317,7 @@ int zmk_widget_screen_init(struct zmk_widget_screen *widget, lv_obj_t *parent) {
     sys_slist_append(&widgets, &widget->node);
     widget_battery_status_init();
     widget_battery_peripheral_status_init();
+    widget_charging_status_init();
     widget_layer_status_init();
     widget_output_status_init();
 

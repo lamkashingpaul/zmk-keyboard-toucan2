@@ -3,6 +3,15 @@
 Notable changes to this fork. Entries are dated rather than versioned, since the repo ships firmware
 builds rather than releases.
 
+## 2026-12-27: Charging bolts
+
+### Added
+
+- The status screen shows a bolt under each half's battery level while that half is charging. It follows the
+  charger itself rather than the USB cable, so it goes away when the battery is full, and it does not appear
+  while the charger is idle. The right half reports its charging state to the left over Bluetooth, so both
+  halves need this firmware.
+
 ## 2026-12-27: Live battery level on USB
 
 ### Changed
