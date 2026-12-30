@@ -3,6 +3,15 @@
 Notable changes to this fork. Entries are dated rather than versioned, since the repo ships firmware
 builds rather than releases.
 
+## 2026-12-30: Faster first touch on the trackpad
+
+### Changed
+
+- The trackpad no longer drops to its slowest scan rate after about 35 seconds without a touch, so the first
+  touch after a pause responds in about 80 ms instead of up to 640 ms. By the chip's datasheet this costs about
+  0.3 mA while the right half is awake, or roughly 2% of a 150 mAh battery per working day. The 60 minute deep
+  sleep still turns the trackpad off. Only the right half needs this firmware.
+
 ## 2026-12-30: Bluetooth keys on FN
 
 ### Changed

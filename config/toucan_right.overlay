@@ -3,4 +3,7 @@
     invert-scroll-x;
     tap-drag;
     tap-drag-timeout-ms = <300>;
+    // 255 means never. LP2 scans only every 640 ms, which delays the first touch after a pause. Stop at LP1 and
+    // not at idle, because the chip only recalibrates its touch baseline in its low-power modes.
+    timeout-lp1 = <255>;
 };
