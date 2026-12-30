@@ -3,6 +3,15 @@
 Notable changes to this fork. Entries are dated rather than versioned, since the repo ships firmware
 builds rather than releases.
 
+## 2026-12-30: Bluetooth keys on FN
+
+### Changed
+
+- The Bluetooth slot keys and the key that erases all pairings moved from NUM's left hand to FN's right hand:
+  slots 0-4 on the home row, erase on the bottom pinky key. NUM is on while Tab is held, so a slow Tab followed
+  by a letter could switch to an empty slot and drop the connection, or erase every pairing. FN needs Tab and
+  Space held together. Only the left half needs this firmware.
+
 ## 2026-12-27: Charging bolts
 
 ### Added
